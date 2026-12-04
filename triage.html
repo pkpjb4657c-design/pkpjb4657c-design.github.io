@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCI Triage Trainer | START</title>
+<style>
+  :root{
+    --black:#0a0a0a; --white:#ffffff; --g1:#f5f5f5; --g2:#e4e4e4; --g3:#8a8a8a; --g4:#3d3d3d;
+    --red:#c62828; --yellow:#e0a800; --green:#2e7d32; --tagblack:#111111;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--white);color:var(--black);min-height:100vh;display:flex;flex-direction:column}
+  header{background:var(--black);color:var(--white);padding:18px 32px;display:flex;justify-content:space-between;align-items:center}
+  header .brand{font-size:15px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+  header nav a{color:var(--white);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-left:24px;opacity:.7}
+  header nav a:hover{opacity:1}
+  main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:48px 24px}
+  footer{border-top:1px solid var(--g2);padding:20px 32px;font-size:12px;color:var(--g3);text-align:center;letter-spacing:.05em}
+
+  .screen{display:none}
+  .screen.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--g3);margin-bottom:14px}
+  h2{font-size:44px;line-height:1.08;font-weight:700;margin-bottom:18px;max-width:780px}
+  h3.section{font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 16px;padding-top:8px}
+  .lead{font-size:18px;line-height:1.65;color:var(--g4);max-width:680px;margin-bottom:36px}
+
+  .btn{display:inline-block;background:var(--black);color:var(--white);border:2px solid var(--black);padding:14px 28px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;font-weight:700;font-family:inherit;transition:background .15s,color .15s}
+  .btn:hover{background:var(--white);color:var(--black)}
+  .btn.ghost{background:var(--white);color:var(--black)}
+  .btn.ghost:hover{background:var(--black);color:var(--white)}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--black);margin-bottom:44px}
+  .step{padding:24px;border-right:1px solid var(--black)}
+  .step:last-child{border-right:none}
+  .step .num{font-size:12px;letter-spacing:.2em;color:var(--g3);margin-bottom:10px}
+  .step h4{font-size:17px;margin-bottom:8px}
+  .step p{font-size:14px;line-height:1.55;color:var(--g4)}
+
+  /* Incident picker */
+  .incidents{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:32px}
+  .inc{background:var(--white);border:2px solid var(--black);padding:24px;text-align:left;cursor:pointer;font-family:inherit;color:var(--black);transition:background .15s,color .15s;display:flex;flex-direction:column;min-height:190px}
+  .inc .loc{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g3);margin-bottom:10px}
+  .inc .name{font-size:22px;font-weight:700;margin-bottom:8px}
+  .inc .blurb{font-size:14px;line-height:1.5;color:var(--g4);flex:1}
+  .inc .meta{margin-top:16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between}
+  .inc:hover{background:var(--black);color:var(--white)}
+  .inc:hover .loc,.inc:hover .blurb{color:var(--g2)}
+
+  /* Incident banner */
+  .banner{background:var(--black);color:var(--white);padding:22px 26px;margin-bottom:20px}
+  .banner .loc{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--g3);margin-bottom:6px}
+  .banner .name{font-size:22px;font-weight:700;margin-bottom:6px}
+  .banner p{font-size:14px;line-height:1.5;color:var(--g2)}
+
+  /* HUD */
+  .hud{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--black);margin-bottom:28px}
+  .hud div{padding:14px 18px;border-right:1px solid var(--black)}
+  .hud div:last-child{border-right:none}
+  .hud span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g3);margin-bottom:4px}
+  .hud strong{font-size:24px;font-variant-numeric:tabular-nums}
+  .progress{height:3px;background:var(--g2);margin:-28px 0 28px}
+  .progress i{display:block;height:100%;background:var(--black);width:0;transition:width .3s}
+
+  /* Patient card */
+  .card{display:grid;grid-template-columns:1fr 1.1fr;border:1px solid var(--black);margin-bottom:24px}
+  .card .left{padding:28px;border-right:1px solid var(--black);background:var(--g1)}
+  .card .right{padding:28px}
+  .pid{display:inline-block;background:var(--black);color:var(--white);font-size:11px;letter-spacing:.2em;padding:5px 10px;margin-bottom:16px}
+  .pname{font-size:28px;font-weight:700;margin-bottom:4px}
+  .page{font-size:14px;color:var(--g3);margin-bottom:20px}
+  .scene{font-size:16px;line-height:1.6;border-left:3px solid var(--black);padding-left:14px;color:var(--g4)}
+  .right h4{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--g3);margin-bottom:12px}
+  table.vitals{width:100%;border-collapse:collapse}
+  table.vitals td{padding:11px 0;border-bottom:1px solid var(--g2);font-size:15px}
+  table.vitals td:last-child{text-align:right;font-weight:700}
+
+  /* Tags */
+  .tags{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+  .tag{position:relative;background:var(--white);border:2px solid var(--black);padding:18px 16px 18px 26px;text-align:left;cursor:pointer;font-family:inherit;color:var(--black);transition:background .15s,color .15s}
+  .tag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--c)}
+  .tag b{display:block;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+  .tag small{font-size:12px;color:var(--g3)}
+  .tag kbd{position:absolute;top:10px;right:12px;font-family:inherit;font-size:11px;color:var(--g3);border:1px solid var(--g2);padding:1px 6px}
+  .tag:hover:not(:disabled){background:var(--black);color:var(--white)}
+  .tag:hover:not(:disabled) small,.tag:hover:not(:disabled) kbd{color:var(--g2)}
+  .tag:disabled{cursor:default;opacity:.35}
+  .tag.picked{opacity:1;background:var(--black);color:var(--white)}
+  .tag.answer{opacity:1;outline:3px solid var(--black);outline-offset:3px}
+
+  .feedback{display:none;border:1px solid var(--black);padding:24px 28px;margin-bottom:24px;align-items:center;justify-content:space-between;gap:24px}
+  .feedback.show{display:flex}
+  .feedback .verdict{font-size:20px;font-weight:700;margin-bottom:6px}
+  .feedback p{font-size:15px;line-height:1.55;color:var(--g4)}
+  .feedback .note{margin-top:6px;font-size:13px;color:var(--g3);font-style:italic}
+  .feedback.right-ans{background:var(--black);color:var(--white)}
+  .feedback.right-ans p{color:var(--g2)}
+  .feedback.right-ans .btn{background:var(--white);color:var(--black);border-color:var(--white)}
+  .feedback.right-ans .btn:hover{background:var(--black);color:var(--white)}
+  .linkbtn{background:none;border:none;font-family:inherit;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;cursor:pointer;color:var(--black);margin-right:20px}
+
+  /* Protocol overlay */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:24px;z-index:10}
+  .overlay.show{display:flex}
+  .sheet{background:var(--white);max-width:560px;width:100%;padding:36px;border:2px solid var(--black);max-height:90vh;overflow:auto}
+  .sheet h3{font-size:24px;margin-bottom:6px}
+  .sheet .sub{font-size:13px;color:var(--g3);margin-bottom:22px;line-height:1.5}
+  .sheet ol{list-style:none;counter-reset:s}
+  .sheet li{counter-increment:s;padding:14px 0 14px 44px;border-bottom:1px solid var(--g2);position:relative;font-size:15px;line-height:1.5}
+  .sheet li::before{content:counter(s);position:absolute;left:0;top:13px;width:28px;height:28px;background:var(--black);color:var(--white);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;padding:2px 8px;color:var(--white);background:var(--c);margin-left:4px}
+  .chip.y{color:var(--black)}
+  .sheet .btn{margin-top:24px}
+
+  /* Results */
+  .big{font-size:96px;font-weight:700;line-height:1;margin-bottom:8px;font-variant-numeric:tabular-nums}
+  .rank{font-size:14px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:32px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--black);margin-bottom:36px}
+  .stats div{padding:20px;border-right:1px solid var(--black)}
+  .stats div:last-child{border-right:none}
+  .stats span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g3);margin-bottom:6px}
+  .stats strong{font-size:28px}
+  table.review{width:100%;border-collapse:collapse;margin-bottom:36px;font-size:14px}
+  table.review th{text-align:left;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g3);padding:10px 8px;border-bottom:2px solid var(--black)}
+  table.review td{padding:12px 8px;border-bottom:1px solid var(--g2);vertical-align:top}
+  table.review td.mark{font-weight:700;width:28px}
+  .dot{display:inline-block;width:10px;height:10px;background:var(--c);margin-right:6px;vertical-align:middle;border:1px solid var(--black)}
+
+  @media (max-width:760px){
+    h2{font-size:32px}
+    .steps,.card,.stats{grid-template-columns:1fr}
+    .step,.card .left,.stats div{border-right:none;border-bottom:1px solid var(--black)}
+    .tags,.hud{grid-template-columns:repeat(2,1fr)}
+    .feedback.show{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">MCI Triage Trainer</div>
+  <nav>
+    <a href="#" id="protoLink">Protocol</a>
+    <a href="index.html">Home</a>
+  </nav>
+</header>
+
+<main>
+  <!-- INTRO / INCIDENT PICKER -->
+  <section class="screen active" id="intro">
+    <div class="eyebrow">START Triage &middot; Mass Casualty Simulator</div>
+    <h2>Ten patients. Limited resources. You're the first medic on scene.</h2>
+    <p class="lead">Choose an incident and use the START triage system (Simple Triage and Rapid Treatment) to tag every patient as quickly and accurately as you can. In a real mass casualty incident, triage takes under 60 seconds per patient. Speed earns bonus points, but accuracy saves lives.</p>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h4>Assess</h4><p>Read the scene and the rapid assessment: walking, breathing, perfusion, and mental status.</p></div>
+      <div class="step"><div class="num">02</div><h4>Tag</h4><p>Assign Minor, Delayed, Immediate, or Expectant. Use the keys 1 to 4 for speed.</p></div>
+      <div class="step"><div class="num">03</div><h4>Debrief</h4><p>Every call is explained. Review your mistakes and spot your under- and over-triage.</p></div>
+    </div>
+    <h3 class="section">Choose an Incident</h3>
+    <div class="incidents" id="incidentGrid"></div>
+    <div class="btn-row">
+      <button class="btn" id="randomBtn">Random Incident</button>
+      <button class="btn ghost" id="protoBtn">Review START Protocol</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="screen" id="game">
+    <div class="banner">
+      <div class="loc" id="bLoc"></div>
+      <div class="name" id="bName"></div>
+      <p id="bTitle"></p>
+    </div>
+    <div class="hud">
+      <div><span>Patient</span><strong id="hPatient">1 / 10</strong></div>
+      <div><span>Score</span><strong id="hScore">0</strong></div>
+      <div><span>Streak</span><strong id="hStreak">0</strong></div>
+      <div><span>Scene Time</span><strong id="hTime">0:00</strong></div>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+
+    <div class="card">
+      <div class="left">
+        <div class="pid" id="pId">PATIENT 01</div>
+        <div class="pname" id="pName"></div>
+        <div class="page" id="pAge"></div>
+        <div class="scene" id="pScene"></div>
+      </div>
+      <div class="right">
+        <h4>Rapid Assessment</h4>
+        <table class="vitals" id="vitals"></table>
+      </div>
+    </div>
+
+    <div class="tags" id="tags"></div>
+
+    <div class="feedback" id="feedback">
+      <div>
+        <div class="verdict" id="fVerdict"></div>
+        <p id="fWhy"></p>
+        <p class="note" id="fNote"></p>
+      </div>
+      <button class="btn" id="nextBtn">Next Patient</button>
+    </div>
+
+    <button class="linkbtn" id="protoBtn2">Open START reference</button>
+    <button class="linkbtn" id="quitBtn">Abandon incident</button>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="screen" id="results">
+    <div class="eyebrow" id="rIncident">Scene Cleared &middot; Debrief</div>
+    <div class="big" id="rScore">0</div>
+    <div class="rank" id="rRank"></div>
+    <div class="stats">
+      <div><span>Accuracy</span><strong id="rAcc"></strong></div>
+      <div><span>Avg. Time / Patient</span><strong id="rAvg"></strong></div>
+      <div><span>Under-triaged</span><strong id="rUnder"></strong></div>
+    </div>
+    <table class="review">
+      <thead><tr><th></th><th>Patient</th><th>Your Tag</th><th>Correct Tag</th><th>Why</th></tr></thead>
+      <tbody id="rBody"></tbody>
+    </table>
+    <div class="btn-row">
+      <button class="btn" id="againBtn">Replay This Incident</button>
+      <button class="btn ghost" id="menuBtn">Choose New Incident</button>
+    </div>
+  </section>
+</main>
+
+<footer>Built by William Butcher &middot; IS 201 Final Project &middot; For educational use only. Always follow your local protocols.</footer>
+
+<!-- PROTOCOL OVERLAY -->
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <h3>The START Algorithm</h3>
+    <div class="sub">Remember "30 &ndash; 2 &ndash; Can Do": respirations over 30, cap refill over 2 seconds, can't do commands.</div>
+    <ol>
+      <li>Can the patient <b>walk</b>? &rarr; <span class="chip" style="--c:var(--green)">MINOR</span></li>
+      <li>Not breathing? <b>Reposition the airway.</b> Still nothing &rarr; <span class="chip" style="--c:var(--tagblack)">EXPECTANT</span> Starts breathing &rarr; <span class="chip" style="--c:var(--red)">IMMEDIATE</span></li>
+      <li>Respiratory rate <b>over 30</b>/min &rarr; <span class="chip" style="--c:var(--red)">IMMEDIATE</span></li>
+      <li><b>No radial pulse</b> or capillary refill <b>over 2 seconds</b> &rarr; <span class="chip" style="--c:var(--red)">IMMEDIATE</span></li>
+      <li><b>Can't follow</b> simple commands &rarr; <span class="chip" style="--c:var(--red)">IMMEDIATE</span></li>
+      <li>Everyone else &rarr; <span class="chip y" style="--c:var(--yellow)">DELAYED</span></li>
+    </ol>
+    <button class="btn" id="closeOverlay">Got It</button>
+  </div>
+</div>
+
+<script>
+const TAGS = {
+  green:  {label:"Minor",     sub:"Green · Walking wounded", color:"var(--green)",    rank:1},
+  yellow: {label:"Delayed",   sub:"Yellow · Can wait",        color:"var(--yellow)",   rank:2},
+  red:    {label:"Immediate", sub:"Red · Life threat",        color:"var(--red)",      rank:3},
+  black:  {label:"Expectant", sub:"Black · Deceased",         color:"var(--tagblack)", rank:0}
+};
+const ORDER = ["green","yellow","red","black"];
+const NAMES = ["Alex","Jordan","Sam","Taylor","Casey","Riley","Morgan","Jamie","Drew","Avery","Quinn","Parker","Reese","Logan","Hayden","Cameron","Emery","Rowan","Blake","Sawyer","Kai","Elliot","Harper","Jesse"];
+
+// ---------- INCIDENTS ----------
+// Each incident = one round of 10 patients.
+const INCIDENTS = {
+  river: {
+    name:"River Raft Flip", loc:"Class IV Rapid · Wilderness", ages:[16,62],
+    blurb:"A commercial raft flipped in the rapids. Ten patients are on the riverbank, an hour from the nearest hospital.",
+    scenes:{
+      green:["Bruised shin from hitting a rock. Limping, but walked up the bank on their own.","Small scalp laceration, bleeding controlled with direct pressure.","Soaked and shivering after swimming the rapid. Walking around asking about friends.","Sprained wrist, holding it against their chest.","Abrasions on both forearms from being dragged over rocks."],
+      yellow:["Pinned against a rock by the raft. Obvious thigh deformity; cannot stand.","Open ankle fracture. Bleeding is controlled, but unable to bear weight.","Thrown from the raft onto the rocks. Severe hip pain, unable to walk.","Deep thigh laceration, bleeding controlled with a tourniquet a guide applied.","Lower back pain after a hard landing; unable to stand."],
+      red_airway:["Pulled face-down from the eddy. Not breathing until you perform a head-tilt chin-lift.","Unresponsive on the gravel bar. No breathing until you reposition the airway."],
+      red_resp:["Struck the chest on the raft frame. Breathing fast and shallow.","Aspirated river water. Coughing hard and breathing rapidly.","Gasping after being recirculated in the hydraulic."],
+      red_perf:["Large laceration to the upper arm from a sharp rock. Bleeding heavily.","Pale, cool, and clammy after a hard hit to the abdomen.","Crushed lower leg between raft and boulder. Skin is pale and cool."],
+      red_mental:["Hit head on a rock without a helmet. Confused and can't follow simple commands.","Severely hypothermic. Mumbling and unable to squeeze your hand on command."],
+      black:["Submerged for several minutes before recovery. No breathing, even after repositioning the airway.","Massive head injury from impact with a boulder. No respirations after the airway is opened."]
+    }
+  },
+  highway: {
+    name:"Highway Pileup", loc:"I-15 · Dense Fog", ages:[17,78],
+    blurb:"A 12-car chain-reaction crash in dense fog. Ten patients along the shoulder and median.",
+    scenes:{
+      green:["Seatbelt bruise across the chest. Walking between cars looking for their phone.","Small forehead laceration from the windshield. Walked to the guardrail.","Neck soreness. Climbed out of their own car and is pacing.","Glass cuts on both hands, bleeding controlled."],
+      yellow:["Extricated from behind the dashboard. Deformed lower leg; cannot stand.","Pelvic pain after a side-impact collision. Unable to stand.","Dislocated knee from hitting the dashboard. Cannot bear weight.","Burns to both lower legs from a small engine fire. Unable to walk."],
+      red_airway:["Slumped over the steering wheel, chin on chest. Not breathing until you open the airway.","Ejected onto the median. Unresponsive; no breathing until the airway is repositioned."],
+      red_resp:["Steering-wheel impact to the chest. Paradoxical chest movement, breathing rapidly.","Trapped in a smoke-filled car. Coughing and breathing very fast."],
+      red_perf:["Deep laceration to the neck from broken glass. Bleeding heavily.","Rigid, distended abdomen after a seatbelt impact. Pale and clammy.","Deformities to both thighs. Skin is cool and mottled."],
+      red_mental:["Starred windshield in front of them. Disoriented and can't follow commands.","Head struck the side window. Combative and unable to follow simple instructions."],
+      black:["Major intrusion into the driver's compartment. No breathing after the airway is repositioned.","Ejected from the vehicle with devastating head trauma. No respirations after airway repositioning."]
+    }
+  },
+  bus: {
+    name:"Bus Rollover", loc:"Rural Highway · Youth Field Trip", ages:[14,52],
+    blurb:"A charter bus rolled into a ditch returning from a field trip. Students and chaperones are scattered around the bus.",
+    scenes:{
+      green:["Bumped head on the seat in front. Walked out the emergency exit.","Scraped knees climbing out a window. Walking and crying.","Bruised shoulder; helping other students to the top of the ditch."],
+      yellow:["Forearm deformity and severe ankle pain. Sitting in the grass, unable to walk.","Thrown into the aisle. Back pain; can't stand up.","Calf laceration with bleeding controlled. Can't put weight on the leg."],
+      red_airway:["Found under a seat, unresponsive. Not breathing until the airway is repositioned.","Pinned against a window, unresponsive. Breathing starts after a head-tilt chin-lift."],
+      red_resp:["Crushed against the seat frame. Breathing fast and shallow, holding their side.","History of asthma. Wheezing heavily after the dust and panic; breathing very fast."],
+      red_perf:["Deep thigh laceration from torn metal. Bleeding heavily.","Pale and sweaty, complaining of belly pain after hitting a seat back."],
+      red_mental:["Hit head on the window frame. Doesn't respond to simple commands.","Large bump on the head. Keeps repeating questions and can't follow commands."],
+      black:["Ejected and trapped under the bus. No breathing after repositioning the airway.","Severe crushing injury to the chest. No respirations after the airway is opened."]
+    }
+  },
+  quake: {
+    name:"Earthquake Collapse", loc:"Wasatch Fault · Magnitude 7.0", ages:[19,70],
+    blurb:"A major earthquake partially collapsed an office building. Rescuers are bringing patients to your triage point.",
+    scenes:{
+      green:["Dust in the eyes and a cut on the cheek. Walked out of the stairwell.","Twisted ankle; limping out with coworkers.","Minor cuts from shattered glass. Calm and walking."],
+      yellow:["Leg pinned under a desk, now freed. Deformed lower leg, unable to walk.","Fell down a stairwell. Wrist and hip injuries; unable to stand.","Large back laceration with bleeding controlled. Can't walk due to pain."],
+      red_airway:["Pulled from the rubble covered in dust. Not breathing until the airway is cleared and repositioned.","Unresponsive with a dust-packed mouth. Begins breathing after the airway is opened."],
+      red_resp:["Struck across the chest by a falling beam. Rapid, shallow breathing.","Inhaled thick concrete dust. Coughing and breathing very rapidly."],
+      red_perf:["Crush injury to both legs after hours trapped. Pale, cool skin.","Bright red, spurting bleeding from a forearm laceration caused by sheet metal."],
+      red_mental:["Struck in the head by a ceiling frame. Can't follow commands.","Confused and repeating themselves after being trapped in the dark."],
+      black:["Crushed under a collapsed floor slab. No breathing after the airway is repositioned.","Massive head trauma from falling concrete. No respirations after repositioning."]
+    }
+  },
+  concert: {
+    name:"Stage Collapse", loc:"Outdoor Concert · High Winds", ages:[15,58],
+    blurb:"High winds brought down the lighting rig at an outdoor concert. Thousands are fleeing; ten patients near the stage.",
+    scenes:{
+      green:["Bruised arm from being pushed in the crowd. Walking and looking for friends.","Minor cut on the hand from a falling barricade.","Rolled ankle while running. Limping, but walking."],
+      yellow:["Struck by a speaker. Collarbone deformity and hip pain; unable to stand.","Trampled in the crowd. Severe knee injury; can't walk.","Lower leg fracture from a fallen truss. Bleeding controlled."],
+      red_airway:["Found under the lighting truss, unresponsive. Not breathing until you open the airway.","Crushed against the barricade, unresponsive. Starts breathing after the airway is repositioned."],
+      red_resp:["Compressed against the barricade by the crowd. Breathing rapidly and shallowly.","Steel truss struck the chest. Breathing very fast, guarding the ribs."],
+      red_perf:["Deep scalp and arm lacerations from falling lights. Bleeding heavily.","Pale and clammy after the truss landed on the pelvis."],
+      red_mental:["Struck on the head by a light fixture. Can't follow simple commands.","Dazed with a large head wound. Doesn't respond to instructions."],
+      black:["Directly under the main truss when it fell. No breathing after the airway is repositioned.","Crushed by the speaker tower. No respirations after airway repositioning."]
+    }
+  }
+};
+
+// ---------- helpers ----------
+const r = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const shuffle = arr => { for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];} return arr; };
+const $ = id => document.getElementById(id);
+
+function makePatient(inc, path, name, usedScenes){
+  // avoid repeating the same scene text within one incident
+  const options = inc.scenes[path].filter(s=>!usedScenes.has(s));
+  const scene = pick(options.length ? options : inc.scenes[path]);
+  usedScenes.add(scene);
+  const p = {path, name, age:r(inc.ages[0],inc.ages[1]), scene,
+             walk:"No", breathing:"Yes", rr:r(14,24), radial:"Present", crt:r(1,2), commands:"Yes"};
+  switch(path){
+    case "green":  p.walk="Yes"; p.tag="green"; break;
+    case "yellow": p.rr=r(12,28); p.tag="yellow"; break;
+    case "red_airway": p.breathing="Only after airway repositioned"; p.rr=r(8,18); p.commands="No (unresponsive)"; p.tag="red"; break;
+    case "red_resp": p.rr=r(32,44); p.tag="red"; break;
+    case "red_perf":
+      if(Math.random()<.5){ p.radial="Absent"; p.crt=r(3,5); } else { p.crt=r(3,4); }
+      p.rr=r(18,28); p.tag="red"; break;
+    case "red_mental": p.rr=r(14,26); p.commands="No"; p.tag="red"; break;
+    case "black": p.breathing="None, even after repositioning"; p.rr=0; p.radial="Not assessed"; p.crt=null; p.commands="No (unresponsive)"; p.tag="black"; break;
+  }
+  return p;
+}
+
+function explain(p){
+  switch(p.path){
+    case "green": return "The patient can walk, so they're Minor. Any walking wounded are tagged green first, whatever their injuries, and directed to a collection point.";
+    case "yellow": return `They can't walk, but RR is ${p.rr} (30 or under), the radial pulse is present with cap refill of ${p.crt} s, and they follow commands, so they're Delayed.`;
+    case "red_airway": return "They weren't breathing at first, but started after you repositioned the airway, so they're Immediate.";
+    case "red_resp": return `A respiratory rate of ${p.rr}/min is over 30, so they're Immediate.`;
+    case "red_perf": return p.radial==="Absent"
+      ? "No radial pulse means poor perfusion, so they're Immediate. Control the bleeding and move on."
+      : `Capillary refill of ${p.crt} s is over 2 seconds, which means poor perfusion, so they're Immediate.`;
+    case "red_mental": return "They can't follow simple commands, so they're Immediate.";
+    case "black": return "They're still not breathing after the airway was repositioned, so they're Expectant. In START, you don't do CPR during triage.";
+  }
+}
+
+function loadBest(id){ try{ return +localStorage.getItem("triageBest_"+id)||0; }catch(e){ return 0; } }
+function saveBest(id,v){ try{ localStorage.setItem("triageBest_"+id, v); }catch(e){} }
+
+// ---------- state ----------
+const S = {incident:null, patients:[], i:0, score:0, streak:0, log:[], start:0, pStart:0, answered:true, timer:null};
+
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); $(id).classList.add("active"); window.scrollTo(0,0); }
+
+function buildIncidentGrid(){
+  $("incidentGrid").innerHTML = Object.entries(INCIDENTS).map(([id,inc],idx)=>{
+    const best = loadBest(id);
+    return `<button class="inc" data-id="${id}">
+      <div class="loc">${String(idx+1).padStart(2,"0")} &middot; ${inc.loc}</div>
+      <div class="name">${inc.name}</div>
+      <div class="blurb">${inc.blurb}</div>
+      <div class="meta"><span>10 Patients</span><span>${best ? "Best: "+best : "Not attempted"}</span></div>
+    </button>`;
+  }).join("");
+  document.querySelectorAll(".inc").forEach(b=>b.addEventListener("click",()=>startGame(b.dataset.id)));
+}
+
+function buildTags(){
+  $("tags").innerHTML = ORDER.map((k,idx)=>
+    `<button class="tag" data-tag="${k}" style="--c:${TAGS[k].color}"><kbd>${idx+1}</kbd><b>${TAGS[k].label}</b><small>${TAGS[k].sub}</small></button>`
+  ).join("");
+  document.querySelectorAll(".tag").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.tag)));
+}
+
+function startGame(id){
+  const inc = INCIDENTS[id];
+  const reds = ["red_airway","red_resp","red_perf","red_mental"];
+  const paths = shuffle(["green","green","green","yellow","yellow","yellow",pick(reds),pick(reds),pick(reds),"black"]);
+  const names = shuffle([...NAMES]);
+  const used = new Set();
+  Object.assign(S,{incident:id, patients:paths.map((p,i)=>makePatient(inc,p,names[i],used)), i:0, score:0, streak:0, log:[], start:Date.now()});
+  $("bLoc").textContent = inc.loc;
+  $("bName").textContent = inc.name;
+  $("bTitle").textContent = inc.blurb;
+  clearInterval(S.timer);
+  S.timer = setInterval(tick, 250);
+  show("game"); renderPatient();
+}
+
+function tick(){
+  const s = Math.floor((Date.now()-S.start)/1000);
+  $("hTime").textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+}
+
+function renderPatient(){
+  const p = S.patients[S.i];
+  S.answered=false; S.pStart=Date.now();
+  $("hPatient").textContent = `${S.i+1} / ${S.patients.length}`;
+  $("hScore").textContent = S.score;
+  $("hStreak").textContent = S.streak;
+  $("bar").style.width = `${S.i/S.patients.length*100}%`;
+  $("pId").textContent = `PATIENT ${String(S.i+1).padStart(2,"0")}`;
+  $("pName").textContent = p.name;
+  $("pAge").textContent = `Age ${p.age}`;
+  $("pScene").textContent = p.scene;
+  const rows = [
+    ["Ambulatory", p.walk],
+    ["Spontaneous breathing", p.breathing],
+    ["Respiratory rate", p.rr ? `${p.rr} / min` : "0"],
+    ["Radial pulse", p.radial],
+    ["Capillary refill", p.crt ? `${p.crt} sec` : "—"],
+    ["Follows commands", p.commands]
+  ];
+  $("vitals").innerHTML = rows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+  document.querySelectorAll(".tag").forEach(b=>{b.disabled=false;b.classList.remove("picked","answer");});
+  $("feedback").className="feedback";
+}
+
+function choose(tag){
+  if(S.answered) return;
+  S.answered=true;
+  const p = S.patients[S.i];
+  const secs = (Date.now()-S.pStart)/1000;
+  const correct = tag===p.tag;
+  let pts=0, note="", under=false;
+  if(correct){
+    S.streak++;
+    pts = 100 + Math.max(0, Math.round(50 - secs*4)) + Math.min(S.streak-1,5)*10;
+  } else {
+    S.streak=0;
+    if(tag==="black"){
+      note = "Never tag a patient who is breathing as Expectant."; under = true;
+    } else if(p.tag==="black"){
+      note = "That's over-triage. A patient who can't be saved would take resources from patients who can.";
+    } else if(TAGS[tag].rank < TAGS[p.tag].rank){
+      note = "That's under-triage. Under-triage is the more dangerous error, because a critical patient could wait too long."; under = true;
+    } else {
+      note = "That's over-triage. It's safer than under-triage, but it uses up limited ambulance and transport resources.";
+    }
+  }
+  S.score += pts;
+  S.log.push({p, chose:tag, correct, secs, under});
+
+  document.querySelectorAll(".tag").forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.tag===tag) b.classList.add("picked");
+    if(b.dataset.tag===p.tag) b.classList.add("answer");
+  });
+  $("hScore").textContent=S.score; $("hStreak").textContent=S.streak;
+  $("fVerdict").textContent = correct ? `Correct: ${TAGS[p.tag].label}  +${pts}` : `Incorrect. Correct tag: ${TAGS[p.tag].label} (${TAGS[p.tag].sub.split(" · ")[0]})`;
+  $("fWhy").textContent = explain(p);
+  $("fNote").textContent = note;
+  $("feedback").className = "feedback show" + (correct ? " right-ans" : "");
+  $("nextBtn").textContent = S.i===S.patients.length-1 ? "See Debrief" : "Next Patient";
+  $("nextBtn").focus();
+}
+
+function next(){
+  if(!S.answered) return;
+  S.i++;
+  if(S.i>=S.patients.length) endGame(); else renderPatient();
+}
+
+function endGame(){
+  clearInterval(S.timer);
+  const right = S.log.filter(l=>l.correct).length;
+  const acc = Math.round(right/S.log.length*100);
+  const avg = (S.log.reduce((a,l)=>a+l.secs,0)/S.log.length).toFixed(1);
+  const under = S.log.filter(l=>l.under).length;
+  const rank = acc===100 ? "Incident Commander" : acc>=80 ? "Paramedic" : acc>=60 ? "EMT" : acc>=40 ? "First Responder" : "Bystander. Review the protocol and try again";
+  if(S.score>loadBest(S.incident)) saveBest(S.incident,S.score);
+  $("rIncident").textContent = `Scene Cleared · ${INCIDENTS[S.incident].name} · Debrief`;
+  $("rScore").textContent=S.score;
+  $("rRank").textContent=rank;
+  $("rAcc").textContent=`${acc}%`;
+  $("rAvg").textContent=`${avg}s`;
+  $("rUnder").textContent=under;
+  $("rBody").innerHTML = S.log.map(l=>`<tr>
+    <td class="mark">${l.correct?"✓":"✗"}</td>
+    <td>${l.p.name}, ${l.p.age}</td>
+    <td><span class="dot" style="--c:${TAGS[l.chose].color}"></span>${TAGS[l.chose].label}</td>
+    <td><span class="dot" style="--c:${TAGS[l.p.tag].color}"></span>${TAGS[l.p.tag].label}</td>
+    <td>${explain(l.p)}</td></tr>`).join("");
+  show("results");
+}
+
+function toMenu(){ clearInterval(S.timer); buildIncidentGrid(); show("intro"); }
+
+// ---------- events ----------
+const openProto = e => { if(e) e.preventDefault(); $("overlay").classList.add("show"); };
+["protoBtn","protoBtn2","protoLink"].forEach(id=>$(id).addEventListener("click",openProto));
+$("closeOverlay").addEventListener("click",()=>$("overlay").classList.remove("show"));
+$("overlay").addEventListener("click",e=>{ if(e.target.id==="overlay") $("overlay").classList.remove("show"); });
+$("randomBtn").addEventListener("click",()=>startGame(pick(Object.keys(INCIDENTS))));
+$("againBtn").addEventListener("click",()=>startGame(S.incident));
+$("menuBtn").addEventListener("click",toMenu);
+$("quitBtn").addEventListener("click",toMenu);
+$("nextBtn").addEventListener("click",next);
+document.addEventListener("keydown",e=>{
+  if(!$("game").classList.contains("active") || $("overlay").classList.contains("show")) return;
+  if(["1","2","3","4"].includes(e.key)) choose(ORDER[+e.key-1]);
+  if(e.key==="Enter" && S.answered){ e.preventDefault(); next(); }
+});
+
+buildTags(); buildIncidentGrid();
+</script>
+</body>
+</html>

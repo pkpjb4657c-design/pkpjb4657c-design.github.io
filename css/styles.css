@@ -1,0 +1,200 @@
+/* =========================================================
+   William Butcher — Custom CSS for the Bootstrap pages
+   Black & white, professional
+   ========================================================= */
+:root{
+  --ink:#0a0a0a;
+  --paper:#ffffff;
+  --muted:#6b6b6b;
+  --line:#e5e5e5;
+  --soft:#f5f5f5;
+}
+
+body{
+  font-family:'Inter', system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  padding-top:72px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar{ background:var(--ink) !important; min-height:72px; }
+.navbar-brand{ letter-spacing:.22em; text-transform:uppercase; font-weight:800; font-size:.9rem; }
+.navbar .nav-link{ letter-spacing:.16em; text-transform:uppercase; font-size:.75rem; font-weight:600; color:rgba(255,255,255,.65) !important; margin-left:.75rem; }
+.navbar .nav-link:hover, .navbar .nav-link.active{ color:#fff !important; }
+.navbar .nav-link.active{ box-shadow:inset 0 -2px 0 #fff; }
+
+/* ---------- Type ---------- */
+.eyebrow{ font-size:.75rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:1rem; }
+.display-name{ font-size:clamp(3rem, 8vw, 6.25rem); font-weight:800; line-height:.95; letter-spacing:-.035em; }
+.page-title{ font-size:clamp(2.5rem, 6vw, 4.5rem); font-weight:800; line-height:1; letter-spacing:-.03em; }
+.section-title{ font-size:2.25rem; font-weight:800; letter-spacing:-.02em; margin-bottom:1.5rem; }
+.lead-text{ font-size:1.2rem; line-height:1.7; color:#3d3d3d; max-width:640px; }
+p{ line-height:1.75; }
+
+/* ---------- Buttons ---------- */
+.btn-ink, .btn-outline-ink{
+  border-radius:0; letter-spacing:.14em; text-transform:uppercase;
+  font-size:.78rem; font-weight:700; padding:.9rem 1.6rem; border:2px solid var(--ink);
+  transition:background .15s, color .15s;
+}
+.btn-ink{ background:var(--ink); color:#fff; }
+.btn-ink:hover{ background:#fff; color:var(--ink); }
+.btn-outline-ink{ background:#fff; color:var(--ink); }
+.btn-outline-ink:hover{ background:var(--ink); color:#fff; }
+
+/* ---------- Layout blocks ---------- */
+.hero{ min-height:calc(100vh - 72px); display:flex; align-items:center; border-bottom:1px solid var(--line); padding:64px 0; }
+.page-header{ padding:96px 0 64px; border-bottom:1px solid var(--line); }
+section.block{ padding:96px 0; border-bottom:1px solid var(--line); }
+section.block.dark{ background:var(--ink); color:#fff; border-bottom:none; }
+section.block.dark .eyebrow{ color:#9a9a9a; }
+section.block.dark p{ color:#d6d6d6; }
+section.block.soft{ background:var(--soft); }
+
+/* ---------- Profile photo ---------- */
+.profile-img{
+  width:100%; max-width:380px; aspect-ratio:3/4; object-fit:cover;
+  border:1px solid var(--ink);
+}
+
+/* ---------- Fact boxes ---------- */
+.facts{ border:1px solid var(--ink); }
+.facts .fact{ padding:28px; border-right:1px solid var(--ink); height:100%; }
+.facts .col:last-child .fact{ border-right:none; }
+.fact .big{ font-size:2rem; font-weight:800; letter-spacing:-.02em; }
+.fact .small-label{ font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+
+/* ---------- Cards ---------- */
+.ink-card{ border:1px solid var(--ink); padding:32px; height:100%; background:#fff; transition:background .15s, color .15s; }
+.ink-card .num{ font-size:.75rem; letter-spacing:.2em; color:var(--muted); margin-bottom:.75rem; }
+.ink-card h3{ font-size:1.25rem; font-weight:800; }
+.ink-card p{ color:#3d3d3d; margin-bottom:0; }
+a.ink-card{ display:block; color:var(--ink); text-decoration:none; }
+a.ink-card:hover{ background:var(--ink); color:#fff; }
+a.ink-card:hover p, a.ink-card:hover .num{ color:#d6d6d6; }
+
+/* ---------- Timeline ---------- */
+.timeline{ border-left:2px solid var(--ink); margin-left:8px; }
+.timeline-item{ position:relative; padding:0 0 44px 36px; }
+.timeline-item:last-child{ padding-bottom:0; }
+.timeline-item::before{
+  content:""; position:absolute; left:-9px; top:6px; width:16px; height:16px;
+  background:#fff; border:2px solid var(--ink);
+}
+.timeline-item.current::before{ background:var(--ink); }
+.timeline-item .when{ font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+.timeline-item h3{ font-size:1.35rem; font-weight:800; margin:.25rem 0 .5rem; }
+.timeline-item p{ color:#3d3d3d; margin:0; max-width:620px; }
+
+/* ---------- Résumé ---------- */
+.resume-section{ padding:56px 0; border-bottom:1px solid var(--line); }
+.resume-section:last-of-type{ border-bottom:none; }
+.resume-label{ font-size:.8rem; letter-spacing:.24em; text-transform:uppercase; font-weight:800; }
+.resume-item{ margin-bottom:32px; }
+.resume-item:last-child{ margin-bottom:0; }
+.resume-item h3{ font-size:1.2rem; font-weight:800; margin-bottom:.15rem; }
+.resume-item .org{ font-weight:600; }
+.resume-item .dates{ font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.resume-item p{ margin:.5rem 0 0; color:#3d3d3d; }
+.skill{ display:inline-block; border:1px solid var(--ink); padding:.45rem .9rem; margin:0 .5rem .6rem 0; font-size:.85rem; font-weight:500; }
+.award-list{ list-style:none; padding:0; margin:0; }
+.award-list li{ padding:.85rem 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:1rem; }
+.award-list li:last-child{ border-bottom:none; }
+.award-list li span{ color:var(--muted); font-size:.85rem; }
+
+/* ---------- Footer ---------- */
+footer.site-footer{ background:var(--ink); color:#9a9a9a; padding:48px 0; font-size:.85rem; }
+footer.site-footer a{ color:#fff; text-decoration:none; letter-spacing:.14em; text-transform:uppercase; font-size:.75rem; font-weight:600; margin-left:1.5rem; }
+footer.site-footer a:hover{ text-decoration:underline; }
+
+/* ---------- Print (résumé) ---------- */
+@media print{
+  .navbar, footer.site-footer, .no-print{ display:none !important; }
+  body{ padding-top:0; }
+  .page-header{ padding:0 0 24px; }
+  .resume-section{ padding:20px 0; }
+}
+
+@media (max-width:767px){
+  .facts .fact{ border-right:none; border-bottom:1px solid var(--ink); }
+  .facts .col:last-child .fact{ border-bottom:none; }
+  section.block{ padding:64px 0; }
+}
+
+/* =========================================================
+   Outdoors page
+   ========================================================= */
+.photo-hero{
+  position:relative; min-height:calc(100vh - 72px); display:flex; align-items:flex-end;
+  background:#111 center/cover no-repeat; color:#fff; padding:96px 0 72px;
+}
+.photo-hero::before{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.75) 100%); }
+.photo-hero .container{ position:relative; }
+.photo-hero .eyebrow{ color:#d6d6d6; }
+.photo-hero .lead-text{ color:#e8e8e8; }
+.photo-hero .credit{ position:absolute; right:16px; bottom:12px; font-size:.7rem; color:rgba(255,255,255,.7); }
+.photo-hero .credit a{ color:inherit; }
+
+.jump-nav{ position:sticky; top:72px; z-index:5; background:#fff; border-bottom:1px solid var(--ink); }
+.jump-nav .container{ display:flex; gap:28px; overflow-x:auto; padding-top:14px; padding-bottom:14px; white-space:nowrap; }
+.jump-nav a{ color:var(--ink); text-decoration:none; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; }
+.jump-nav a:hover{ text-decoration:underline; }
+.jump-nav .season{ color:var(--muted); }
+
+.place{ padding:96px 0; border-bottom:1px solid var(--line); scroll-margin-top:130px; }
+.place .stop{ font-size:.75rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:.75rem; }
+.place h2{ font-size:clamp(2.2rem, 5vw, 3.5rem); font-weight:800; letter-spacing:-.03em; line-height:1; margin-bottom:1.5rem; }
+.place .facts-inline{ display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--ink); margin:2rem 0; }
+.place .facts-inline div{ padding:16px 22px; border-right:1px solid var(--ink); flex:1 1 160px; }
+.place .facts-inline div:last-child{ border-right:none; }
+.place .facts-inline span{ display:block; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+.place .facts-inline strong{ font-size:1rem; }
+
+figure.shot{ margin:0 0 24px; }
+figure.shot img{ width:100%; height:100%; object-fit:cover; display:block; background:var(--soft); }
+figure.shot.wide img{ aspect-ratio:21/9; }
+figure.shot.tall img{ aspect-ratio:4/5; }
+figure.shot.std img{ aspect-ratio:4/3; }
+figure.shot figcaption{ font-size:.8rem; color:var(--muted); margin-top:10px; line-height:1.5; }
+figure.shot figcaption a{ color:var(--muted); }
+
+.season-divider{ background:var(--ink); color:#fff; padding:80px 0; text-align:center; }
+.season-divider .eyebrow{ color:#9a9a9a; }
+.season-divider h2{ font-size:clamp(2.5rem, 6vw, 4.5rem); font-weight:800; letter-spacing:-.03em; margin:0; }
+
+/* =========================================================
+   Executive refinement — lighter display type, B&W imagery
+   ========================================================= */
+.display-name, .page-title, .section-title, .place h2, .season-divider h2{ font-weight:300; letter-spacing:-.035em; }
+.display-name strong, .page-title strong, .section-title strong{ font-weight:700; }
+.rule{ width:64px; height:1px; background:var(--ink); margin:0 0 2rem; }
+.dark .rule, .photo-hero .rule{ background:#fff; }
+
+/* Black & white medical photography */
+.bw{ filter:grayscale(100%) contrast(1.08); }
+
+.image-band{
+  position:relative; min-height:72vh; display:flex; align-items:center; color:#fff;
+  background:#111 center/cover no-repeat;
+}
+.image-band.bw-bg::after{ content:""; position:absolute; inset:0; backdrop-filter:grayscale(100%); -webkit-backdrop-filter:grayscale(100%); }
+.image-band::before{ content:""; position:absolute; inset:0; background:rgba(0,0,0,.55); z-index:1; }
+.image-band .container{ position:relative; z-index:2; }
+.image-band blockquote{ font-size:clamp(1.8rem, 4vw, 3rem); font-weight:300; line-height:1.2; letter-spacing:-.02em; max-width:860px; margin:0; }
+.image-band .eyebrow{ color:#bdbdbd; }
+.image-band .credit, .photo-hero .credit{ position:absolute; right:16px; bottom:12px; font-size:.7rem; color:rgba(255,255,255,.65); z-index:2; }
+.image-band .credit a{ color:inherit; }
+.photo-hero.bw-bg::after{ content:""; position:absolute; inset:0; backdrop-filter:grayscale(100%); -webkit-backdrop-filter:grayscale(100%); z-index:0; }
+.photo-hero .container{ z-index:1; }
+
+.portrait-shot{ width:100%; aspect-ratio:4/5; object-fit:cover; display:block; }
+.card-img{ width:100%; aspect-ratio:16/10; object-fit:cover; display:block; margin:-32px -32px 24px; width:calc(100% + 64px); max-width:none; }
+a.ink-card:hover .card-img{ filter:grayscale(100%) contrast(1.15); }
+.photo-credit{ font-size:.72rem; color:var(--muted); margin-top:8px; }
+.photo-credit a{ color:var(--muted); }
+
+.video-frame{ border:1px solid var(--ink); background:#000; }
+.video-caption{ font-size:.8rem; color:var(--muted); margin-top:10px; }
+.image-band img.band-img, .photo-hero img.band-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+.photo-hero::before{ z-index:1; }

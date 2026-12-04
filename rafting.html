@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rafting &amp; Canoeing | William Butcher</title>
+  <link rel="stylesheet" href="css/scratch.css">
+  <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body id="top">
+
+  <!-- Top navigation -->
+  <div class="topbar">
+    <a class="brand" href="index.html">William Butcher</a>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="outdoors.html">Outdoors</a>
+      <a href="triage.html">Triage Game</a>
+    </div>
+  </div>
+
+  <!-- Hero banner -->
+  <div class="hero">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Flaming_Gorge-Uintas_National_Scenic_Byway_-_Rafting_on_the_Green_River_Below_Flaming_Gorge_Dam_-_NARA_-_7718379.jpg?width=2400" alt="Rafters on the Green River below Flaming Gorge Dam">
+    <div class="hero-shade"></div>
+    <div class="hero-text">
+      <h1>Rafting &amp; Canoeing</h1>
+      <p>A guide to the rivers of eastern Utah I love most: where to go, what to bring, and how to stay safe on the water.</p>
+    </div>
+  </div>
+
+  <!-- Page layout -->
+  <div class="layout">
+
+    <!-- Sidebar: on-page anchors -->
+    <div class="sidebar">
+      <p>On this page</p>
+      <a href="#why">Why the River</a>
+      <a href="#plan">Planning a Trip</a>
+      <a href="#video">Watch: Green River</a>
+      <a href="#data">Data: Park Visits</a>
+      <a href="#more">Keep Exploring</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+
+      <div class="section" id="why">
+        <div class="label">01 &middot; Why the River</div>
+        <h2>Where I feel at home</h2>
+        <div class="split">
+          <div>
+            <p>I grew up in the Uintah Basin, and some of my favorite days have been spent on the water: floating the cold, clear Green River below Flaming Gorge Dam, paddling the quiet desert stretch of the White River, and canoeing past the canyon walls of Dinosaur National Monument.</p>
+            <p>Out on the river, there's no phone signal and no schedule. It's just the current, the canyon, and the people in the boat with you. It's where I recharge, and it's taught me a lot about staying calm, reading a situation, and looking out for the people around me.</p>
+          </div>
+          <div>
+            <img class="portrait" src="images/William_Butcher_Montana.jpeg" alt="William Butcher outdoors">
+            <div class="caption">Me, outdoors in Montana.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="plan">
+        <div class="label">02 &middot; Planning a Trip</div>
+        <h2>Planning a river trip</h2>
+        <p>Every good day on the river starts on land. Here's how I plan a trip:</p>
+        <ol class="plan">
+          <li>Choose your river
+            <ul>
+              <li>Green River below Flaming Gorge Dam: clear water and red-rock canyon</li>
+              <li>White River near Bonanza: quiet, remote desert floating</li>
+              <li>Green River through Dinosaur National Monument: towering canyon walls</li>
+            </ul>
+          </li>
+          <li>Check conditions
+            <ul>
+              <li>River flows and water levels</li>
+              <li>Weather forecast and wind</li>
+              <li>Permits or regulations for that stretch</li>
+            </ul>
+          </li>
+          <li>Pack the right gear
+            <ul>
+              <li>A life jacket (PFD) for every person</li>
+              <li>Helmet for whitewater</li>
+              <li>Dry bags, sunscreen, and plenty of water</li>
+              <li>Throw rope and a first aid kit</li>
+            </ul>
+          </li>
+          <li>Stay safe on the water
+            <ul>
+              <li>Tell someone your plan and when you'll be back</li>
+              <li>Never boat alone</li>
+              <li>Scout rapids you don't know before running them</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="section" id="video">
+        <div class="label">03 &middot; Watch</div>
+        <h2>The Green River below Flaming Gorge</h2>
+        <p>See what a day rafting the Green River below Flaming Gorge Dam looks like.</p>
+        <div class="media video">
+          <iframe src="https://www.youtube.com/embed/G1jQcVIRVe4" title="Rafting the Green River below Flaming Gorge Dam" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p><a href="#top">Back to top &uarr;</a></p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Full-width Tableau section -->
+  <div class="wide-section" id="data">
+    <div class="wide-inner">
+      <div class="label">04 &middot; Data</div>
+      <h2>How many people visit our national parks?</h2>
+      <p class="wide-intro">Dinosaur National Monument is one of my favorite places to canoe, and it's part of the National Park System. This interactive Tableau dashboard explores visitation trends across the U.S. National Parks. Hover over and click the charts to explore.</p>
+      <div class="viz-wrap">
+        <tableau-viz id="parksViz"
+          src="https://public.tableau.com/views/USNationalParksVisitationTrends/Dashboard"
+          toolbar="bottom" hide-tabs>
+        </tableau-viz>
+      </div>
+      <div class="caption">"US National Parks Visitation Trends" by Kinsey Miller, <a href="https://public.tableau.com/app/profile/kinsey.n.miller/viz/USNationalParksVisitationTrends/Dashboard" target="_blank" rel="noopener">Tableau Public</a></div>
+      <p><a href="#top">Back to top &uarr;</a></p>
+    </div>
+  </div>
+
+  <!-- Closing section -->
+  <div class="closing">
+    <div class="section" id="more">
+      <div class="label">05 &middot; Keep Exploring</div>
+      <h2>Keep exploring</h2>
+      <p>See the rest of my site, or test your emergency skills with the mass casualty triage game I built.</p>
+      <a class="btn" href="index.html">Home Page</a>
+      <a class="btn" href="outdoors.html">Outdoors</a>
+      <a class="btn" href="triage.html">Play the Triage Game</a>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    &copy; 2026 William Butcher &middot; <a href="#top">Back to top</a> &middot; Hero photo: U.S. National Archives, <a href="https://commons.wikimedia.org/wiki/File:Flaming_Gorge-Uintas_National_Scenic_Byway_-_Rafting_on_the_Green_River_Below_Flaming_Gorge_Dam_-_NARA_-_7718379.jpg" target="_blank" rel="noopener">public domain</a>
+  </div>
+
+</body>
+</html>
